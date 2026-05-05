@@ -1,0 +1,101 @@
+agents:
+  - name: orchestrator
+    purpose: Plan, route, coordinate, and govern all agent work.
+    required: true
+    tools: [agent_registry, mcp_gateway, workflow_state, audit_log]
+    notes: Must be the only component allowed to delegate to multiple specialist agents.
+
+  - name: mcp_gateway_agent
+    purpose: Broker MCP-first access to outside systems and enforce source/tool policy.
+    required: true
+    tools: [mcp_server_registry, secret_broker, policy_engine]
+
+  - name: ta_agent
+    purpose: Technical analysis across requirements, mappings, coverage, and implementation plans.
+    required: true
+    tools: [rag_retrieve, documents_mcp, github_mcp]
+
+  - name: documentation_agent
+    purpose: Generate and maintain design, mapping, runbook, and decision documentation.
+    required: true
+    tools: [rag_retrieve, documents_mcp, github_mcp]
+
+  - name: dba_agent
+    purpose: Analyze Oracle metadata, SQL, data lineage, schema impact, and operational DB concerns.
+    required: true
+    tools: [oracle_db_mcp, rag_retrieve]
+
+  - name: oracle_source_agent
+    purpose: Read Oracle metadata, SQL, and Oracle data via MCP and produce normalized source facts.
+    required: true
+    tools: [oracle_db_mcp]
+
+  - name: snowflake_source_agent
+    purpose: Read UC4, ServiceNow, FF, and analytical data exposed through Snowflake or equivalent MCP servers.
+    required: true
+    tools: [snowflake_mcp, servicenow_mcp, uc4_mcp]
+
+  - name: document_intake_agent
+    purpose: Ingest requirements, mapping documents, CCM, policy, coverage, and compliance documents.
+    required: true
+    tools: [documents_mcp, rag_ingest, pii_redaction]
+
+  - name: rag_knowledge_agent
+    purpose: Own retrieval, citation policy, chunk strategy, freshness, and evidence packaging.
+    required: true
+    tools: [vector_store, object_store, reranker]
+
+  - name: domain_underwriting_agent
+    purpose: Interpret underwriting knowledge and validate business-rule impacts.
+    required: true
+    tools: [rag_retrieve]
+
+  - name: domain_claims_agent
+    purpose: Interpret claims data and validate claims-related business impacts.
+    required: true
+    tools: [rag_retrieve]
+
+  - name: domain_regulatory_compliance_agent
+    purpose: Review regulatory and compliance constraints and flag risky outputs.
+    required: true
+    tools: [rag_retrieve, policy_engine]
+
+  - name: customer_crm_agent
+    purpose: Interpret customer and CRM facts through read-only MCP access.
+    required: false
+    tools: [crm_mcp, rag_retrieve]
+
+  - name: product_pricing_agent
+    purpose: Interpret product and pricing facts through read-only MCP access.
+    required: false
+    tools: [pricing_mcp, rag_retrieve]
+
+  - name: internal_operations_agent
+    purpose: Interpret internal operations data, schedules, and process signals.
+    required: false
+    tools: [operations_mcp, rag_retrieve]
+
+  - name: third_party_data_agent
+    purpose: Read approved third-party and external datasets through MCP connectors.
+    required: false
+    tools: [external_data_mcp, rag_retrieve]
+
+  - name: policy_guardrail_agent
+    purpose: Enforce access control, privacy, prompt-injection defense, data minimization, and compliance checks.
+    required: true
+    tools: [policy_engine, audit_log]
+
+  - name: verifier_evaluator_agent
+    purpose: Check final answers, evidence quality, citation coverage, schema conformance, and test expectations.
+    required: true
+    tools: [evaluation_harness, rag_retrieve]
+
+  - name: human_approval_agent
+    purpose: Require explicit approval for irreversible writes, privileged actions, or low-confidence recommendations.
+    required: true
+    tools: [approval_queue, audit_log]
+
+  - name: observability_agent
+    purpose: Monitor traces, metrics, token/cost budgets, latency, failures, and evaluation drift.
+    required: true
+    tools: [tracing, metrics, audit_log]

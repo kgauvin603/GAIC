@@ -1,0 +1,68 @@
+# MCP-first source access registry. Concrete command/transport details are placeholders.
+# Codex should replace placeholders with approved enterprise MCP servers or wrappers.
+servers:
+  oracle-db:
+    priority: first_option
+    transport: stdio_or_http
+    readonly_default: true
+    data_domains: [oracle_metadata, oracle_sql, oracle_data]
+    tools_expected: [schema_search, sql_read, lineage_lookup, sample_rows]
+
+  snowflake:
+    priority: first_option
+    transport: stdio_or_http
+    readonly_default: true
+    data_domains: [uc4_data, servicenow_data, ff_data, analytics]
+    tools_expected: [query_readonly, table_describe, lineage_lookup]
+
+  servicenow:
+    priority: first_option
+    transport: stdio_or_http
+    readonly_default: true
+    data_domains: [service_management, incidents, change_requests]
+    tools_expected: [ticket_search, ticket_read]
+
+  uc4:
+    priority: first_option
+    transport: stdio_or_http
+    readonly_default: true
+    data_domains: [job_schedules, batch_runs, dependencies]
+    tools_expected: [job_search, run_history, dependency_graph]
+
+  documents:
+    priority: first_option
+    transport: stdio_or_http
+    readonly_default: true
+    data_domains: [requirements, mapping_documents, ccm, policy_coverage, compliance]
+    tools_expected: [document_search, document_read, document_metadata]
+
+  github:
+    priority: first_option
+    transport: stdio_or_http
+    readonly_default: true
+    data_domains: [code, pull_requests, issues, releases]
+    tools_expected: [repo_search, file_read, issue_search, pr_search]
+
+  crm:
+    priority: first_option_when_available
+    transport: stdio_or_http
+    readonly_default: true
+    data_domains: [customer_crm_data]
+    tools_expected: [customer_search, account_read]
+
+  pricing:
+    priority: first_option_when_available
+    transport: stdio_or_http
+    readonly_default: true
+    data_domains: [product_pricing]
+    tools_expected: [product_search, price_lookup]
+
+policy:
+  default_access: deny
+  allow_readonly_without_human_approval: true
+  require_human_approval_for:
+    - writes
+    - deletes
+    - privileged_queries
+    - production_changes
+    - customer_sensitive_exports

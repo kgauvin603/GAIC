@@ -1,0 +1,14 @@
+security_principles:
+  least_privilege: true
+  readonly_by_default: true
+  human_approval_for_writes: true
+  pii_redaction: true
+  prompt_injection_filtering: true
+  auditable_tool_calls: true
+  source_citation_required: true
+
+classification:
+  public: may_leave_boundary
+  internal: approved_internal_only
+  confidential: approved_roles_only
+  restricted: explicit_policy_required

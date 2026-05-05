@@ -1,0 +1,12 @@
+[project]
+name = "end-state-architecture"
+version = "0.1.0"
+description = "Preliminary scaffold for MCP-first multi-agent enterprise architecture"
+requires-python = ">=3.11"
+
+[tool.ruff]
+line-length = 100
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"

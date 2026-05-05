@@ -1,0 +1,26 @@
+indexes:
+  requirements:
+    sources: [documents]
+    chunking: semantic_sections
+    citation_required: true
+  mapping_documents:
+    sources: [documents]
+    chunking: tables_and_sections
+    citation_required: true
+  oracle_metadata:
+    sources: [oracle-db]
+    chunking: schema_objects
+    citation_required: true
+  policy_coverage:
+    sources: [documents]
+    chunking: policy_sections
+    citation_required: true
+  domain_knowledge:
+    sources: [documents, snowflake, crm, pricing, external_data]
+    chunking: semantic_sections
+    citation_required: true
+retrieval_defaults:
+  max_results: 8
+  rerank: true
+  require_source_uri: true
+  require_freshness_check: true
