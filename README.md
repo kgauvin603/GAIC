@@ -1,14 +1,14 @@
-# End-State Agentic Architecture Scaffold
+# GAIC Repository Baseline
 
-Preliminary GitHub repository scaffold for the agentic architecture shown in `docs/diagrams/source-end-state-architecture.png`.
+GAIC is a Python service scaffold for an MCP-first, orchestrator-worker agent system. This increment implements only the repository hardening and developer baseline from [codex/IMPLEMENTATION_PLAN.md](/Users/keithgauvin/Projects/GAIC/codex/IMPLEMENTATION_PLAN.md:1): reproducible local setup, strict configuration validation, CI checks, OEL9 deployment assets, and baseline packaging.
 
 The intended runtime host is Oracle Enterprise Linux 9 under:
 
 ```bash
-/mnt/apps/end-state-architecture
+/mnt/apps/GAIC
 ```
 
-This scaffold is intentionally implementation-light. It provides the directory structure, contracts, configuration patterns, agent boundaries, MCP-first integration approach, and engineering documentation needed for Codex or another coding agent to build the full solution.
+The application remains intentionally light on business behavior. Real enterprise integrations are deferred until later increments and should enter through MCP boundaries first.
 
 ## Architecture intent
 
@@ -22,44 +22,46 @@ The design uses a coordinator-worker pattern:
 - **Policy & Compliance Guardrail Agent** enforces access controls, PII handling, audit requirements, and domain compliance.
 - **Human Approval Agent** escalates high-risk actions and irreversible writes.
 
-## Quick start for developers
+## Developer workflow
 
 ```bash
-cd /mnt/apps
-sudo mkdir -p /mnt/apps/end-state-architecture
-sudo chown -R $USER:$USER /mnt/apps/end-state-architecture
-
-git clone <repo-url> /mnt/apps/end-state-architecture
-cd /mnt/apps/end-state-architecture
-python3.11 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements-dev.txt
-cp .env.example .env
-python -m app.main --check-config
+git clone <repo-url> /mnt/apps/GAIC
+cd /mnt/apps/GAIC
+make install
+make lint
+make test
+make run
 ```
+
+`make install` creates `.venv`, installs pinned dependencies from `requirements-dev.lock`, and copies `.env.example` to `.env` when needed. Configuration is validated on startup and with:
+
+```bash
+.venv/bin/python -m app.main --check-config
+```
+
+The checked-in `.env.example` is optimized for local development and uses `/tmp/gaic` as the default writable runtime root. OEL9 deployment assets override `APP_HOME` to `/mnt/apps/GAIC`.
+
+## Packaging
+
+```bash
+make package
+```
+
+This creates `dist/gaic-0.1.0.tar.gz` for OEL9 deployment.
 
 ## Repository map
 
 ```text
-app/                 Application code scaffold
+app/                 Service baseline, contracts, and agent scaffolding
 config/              Declarative agent, MCP, RAG, and security configuration
-deploy/              OEL9 deployment assets, systemd unit, nginx placeholder, install scripts
-docs/                Architecture, principles, decisions, runbooks, and source diagram
-tests/               Unit, integration, and evaluation test skeletons
-tools/codex/         Prompts and build plan for Codex implementation
-.github/workflows/   CI placeholder
+deploy/              OEL9 deployment assets, systemd unit, nginx config, install script
+docs/                Architecture, principles, decisions, and runbooks
+tests/               Unit and evaluation test scaffolding
+.github/workflows/   Pull request validation
 ```
 
-## Build order
+## Notes
 
-1. Implement configuration loading and runtime settings.
-2. Implement MCP gateway client and source registry.
-3. Implement orchestrator planning and routing loop.
-4. Implement read-only source agents first.
-5. Implement RAG ingestion and retrieval with citation requirements.
-6. Add verifier/evaluator and policy gates.
-7. Add human approval path for write actions.
-8. Add observability, audit logs, and evaluation suites.
-9. Harden OEL9 deployment, systemd, secrets, and backup procedures.
-
-See `docs/architecture.md`, `docs/principles.md`, and `tools/codex/BUILD_PLAN.md`.
+- External enterprise integrations are not implemented in this increment.
+- MCP remains the required first boundary when those integrations are added.
+- Runtime secrets should stay outside version control and outside the repository checkout in production.
