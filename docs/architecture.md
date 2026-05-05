@@ -79,12 +79,13 @@ Read-only access is the default. Writes require policy checks, audit logging, an
 
 ## Runtime on OEL9
 
-The service root should be `/mnt/apps/end-state-architecture`. Persistent runtime directories should be placed under:
+The service root should be `/mnt/apps/GAIC`. Persistent runtime directories should be placed under:
 
 ```text
-/mnt/apps/end-state-architecture/var/audit
-/mnt/apps/end-state-architecture/var/object-store
-/mnt/apps/end-state-architecture/var/tmp
+/mnt/apps/GAIC/var/audit
+/mnt/apps/GAIC/var/object-store
+/mnt/apps/GAIC/var/tmp
+/mnt/apps/GAIC/logs
 ```
 
 Use systemd for process supervision and an approved reverse proxy pattern when exposing the API.
